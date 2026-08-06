@@ -32,22 +32,32 @@ export async function PATCH(request, { params }) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 
-  const { food, ...productData } = body;
-  const product = await updateProduct(id, productData);
-  if (!product) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  try {
+    const { food, ...productData } = body;
+    const product = await updateProduct(id, productData);
+    if (!product) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
-  if (food) {
-    await upsertFoodLegal(id, { ...food, name: food.name ?? product.title });
+    if (food) {
+      await upsertFoodLegal(id, { ...food, name: food.name ?? product.title });
+    }
+
+    return NextResponse.json({ product });
+  } catch (err) {
+    console.error("Error updating product:", err);
+    return NextResponse.json({ error: err.message || "Failed to update product" }, { status: 500 });
   }
-
-  return NextResponse.json({ product });
 }
 
 export async function DELETE(_request, { params }) {
   const session = await requireAdminSession();
   if (!session) return unauthorizedResponse();
 
-  const { id } = await params;
-  await deleteProduct(id);
-  return NextResponse.json({ ok: true });
+  try {
+    const { id } = await params;
+    await deleteProduct(id);
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    console.error("Error deleting product:", err);
+    return NextResponse.json({ error: err.message || "Failed to delete product" }, { status: 500 });
+  }
 }

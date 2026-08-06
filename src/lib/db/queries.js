@@ -107,9 +107,10 @@ export async function createProduct(data) {
 export async function updateProduct(id, data) {
   const db = await ensureDb();
   const ts = new Date().toISOString();
+  const { id: _id, createdAt: _ca, ...cleanData } = data;
   const [row] = await db
     .update(products)
-    .set({ ...data, updatedAt: ts })
+    .set({ ...cleanData, updatedAt: ts })
     .where(eq(products.id, Number(id)))
     .returning();
   return mapProduct(row);
@@ -148,23 +149,27 @@ export async function upsertFoodLegal(productId, data) {
   const db = await ensureDb();
   const values = {
     productId: Number(productId),
-    name: data.name,
+    name: data.name ?? "",
     salesName: data.salesName ?? "",
     netQuantity: data.netQuantity ?? "",
     labelImage: data.labelImage ?? null,
     ingredients: data.ingredients ?? "",
-    allergensJson: JSON.stringify(data.allergens ?? {}),
-    nutritionJson: JSON.stringify(data.nutrition ?? {}),
+    allergensJson: typeof data.allergens === "string" ? data.allergens : JSON.stringify(data.allergens ?? {}),
+    nutritionJson: typeof data.nutrition === "string" ? data.nutrition : JSON.stringify(data.nutrition ?? {}),
     storage: data.storage ?? "",
     durability: data.durability ?? "",
-    originJson: JSON.stringify(data.origin ?? {}),
-    manufacturerJson: JSON.stringify(data.manufacturer ?? {}),
+    originJson: typeof data.origin === "string" ? data.origin : JSON.stringify(data.origin ?? {}),
+    manufacturerJson: typeof data.manufacturer === "string" ? data.manufacturer : JSON.stringify(data.manufacturer ?? {}),
     instructions: data.instructions ?? "",
-    warningsJson: JSON.stringify(data.warnings ?? []),
+    warningsJson: typeof data.warnings === "string" ? data.warnings : JSON.stringify(data.warnings ?? []),
   };
+
+  const updateValues = { ...values };
+  delete updateValues.productId;
+
   await db.insert(foodLegal).values(values).onConflictDoUpdate({
     target: foodLegal.productId,
-    set: values,
+    set: updateValues,
   });
   return getFoodLegalByProductId(productId);
 }

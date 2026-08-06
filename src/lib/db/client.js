@@ -2,6 +2,8 @@ import { createClient } from "@libsql/client";
 import { drizzle } from "drizzle-orm/libsql";
 import * as schema from "./schema";
 import { runMigrationsAndSeed } from "./seed";
+import fs from "fs";
+import path from "path";
 
 let db = null;
 let initPromise = null;
@@ -14,9 +16,22 @@ function getDatabaseUrl() {
     };
   }
   if (process.env.VERCEL) {
+    const dir = "/tmp";
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
     return { url: "file:/tmp/obele.db" };
   }
-  return { url: process.env.DATABASE_URL || "file:data/obele.db" };
+
+  const dbUrl = process.env.DATABASE_URL || "file:data/obele.db";
+  if (dbUrl.startsWith("file:")) {
+    const filePath = dbUrl.replace(/^file:/, "");
+    const dir = path.dirname(path.resolve(filePath));
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+  }
+  return { url: dbUrl };
 }
 
 export function getDb() {
@@ -35,3 +50,4 @@ export async function ensureDb() {
   await initPromise;
   return getDb();
 }
+
