@@ -49,3 +49,5 @@ next-env.d.ts
 
 # local restore points
 /backups/
+
+/src/generated/prisma
