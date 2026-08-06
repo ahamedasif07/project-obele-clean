@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@libsql/client": "^0.17.4",
+    "@neondatabase/serverless": "^1.1.0",
     "@prisma/client": "^7.9.1",
     "@stripe/stripe-js": "^9.13.0",
     "@upstash/redis": "^1.38.0",

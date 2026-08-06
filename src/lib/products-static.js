@@ -7,6 +7,6 @@ export const PRODUCTS = {
     image: "/images/nanaqaisi-product.webp",
     packaging: true,
     price: 79,
-    comingSoon: true,
+    comingSoon: false,
   },
 };

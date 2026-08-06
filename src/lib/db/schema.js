@@ -1,20 +1,20 @@
-import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
+import { pgTable, text, integer, boolean, serial } from "drizzle-orm/pg-core";
 
-export const products = sqliteTable("products", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const products = pgTable("products", {
+  id: serial("id").primaryKey(),
   title: text("title").notNull(),
   description: text("description").notNull().default(""),
   image: text("image").notNull().default("/images/nanaqaisi-product.webp"),
   price: integer("price").notNull().default(0),
-  packaging: integer("packaging", { mode: "boolean" }).notNull().default(false),
-  comingSoon: integer("coming_soon", { mode: "boolean" }).notNull().default(true),
-  active: integer("active", { mode: "boolean" }).notNull().default(true),
+  packaging: boolean("packaging").notNull().default(false),
+  comingSoon: boolean("coming_soon").notNull().default(false),
+  active: boolean("active").notNull().default(true),
   sortOrder: integer("sort_order").notNull().default(0),
   createdAt: text("created_at").notNull(),
   updatedAt: text("updated_at").notNull(),
 });
 
-export const foodLegal = sqliteTable("food_legal", {
+export const foodLegal = pgTable("food_legal", {
   productId: integer("product_id").primaryKey(),
   name: text("name").notNull(),
   salesName: text("sales_name").notNull().default(""),
@@ -31,8 +31,8 @@ export const foodLegal = sqliteTable("food_legal", {
   warningsJson: text("warnings_json").notNull().default("[]"),
 });
 
-export const orders = sqliteTable("orders", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const orders = pgTable("orders", {
+  id: serial("id").primaryKey(),
   stripeSessionId: text("stripe_session_id").notNull().unique(),
   stripePaymentIntent: text("stripe_payment_intent"),
   status: text("status").notNull().default("paid"),
@@ -50,20 +50,20 @@ export const orders = sqliteTable("orders", {
   updatedAt: text("updated_at").notNull(),
 });
 
-export const businessSettings = sqliteTable("business_settings", {
+export const businessSettings = pgTable("business_settings", {
   id: integer("id").primaryKey(),
   dataJson: text("data_json").notNull(),
   updatedAt: text("updated_at").notNull(),
 });
 
-export const storeSettings = sqliteTable("store_settings", {
+export const storeSettings = pgTable("store_settings", {
   id: integer("id").primaryKey(),
-  shopOpen: integer("shop_open", { mode: "boolean" }).notNull().default(true),
+  shopOpen: boolean("shop_open").notNull().default(true),
   maxQuantity: integer("max_quantity").notNull().default(10),
   updatedAt: text("updated_at").notNull(),
 });
 
-export const visitorSessions = sqliteTable("visitor_sessions", {
+export const visitorSessions = pgTable("visitor_sessions", {
   sessionId: text("session_id").primaryKey(),
   ip: text("ip"),
   country: text("country"),
@@ -76,8 +76,8 @@ export const visitorSessions = sqliteTable("visitor_sessions", {
   lastSeenAt: text("last_seen_at").notNull(),
 });
 
-export const visitorLogs = sqliteTable("visitor_logs", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const visitorLogs = pgTable("visitor_logs", {
+  id: serial("id").primaryKey(),
   sessionId: text("session_id").notNull(),
   ip: text("ip"),
   country: text("country"),

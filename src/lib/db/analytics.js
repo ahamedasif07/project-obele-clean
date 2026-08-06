@@ -62,7 +62,7 @@ export function getAnalyticsStorageType() {
   if (isRedisAnalyticsAvailable()) return "redis";
   if (isBlobAnalyticsAvailable()) return "blob";
   if (process.env.VERCEL) return "unavailable";
-  return "sqlite";
+  return "postgres";
 }
 
 export function formatVisitorLocation(visitor) {

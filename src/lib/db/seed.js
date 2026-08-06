@@ -9,16 +9,17 @@ import { BUSINESS } from "../business-static";
 import { PRODUCTS } from "../products-static";
 import { FOOD_LEGAL } from "../food-legal-static";
 
+// PostgreSQL-compatible CREATE TABLE statements
 const CREATE_SQL = `
 CREATE TABLE IF NOT EXISTS products (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  id SERIAL PRIMARY KEY,
   title TEXT NOT NULL,
   description TEXT NOT NULL DEFAULT '',
   image TEXT NOT NULL DEFAULT '/images/nanaqaisi-product.webp',
   price INTEGER NOT NULL DEFAULT 0,
-  packaging INTEGER NOT NULL DEFAULT 0,
-  coming_soon INTEGER NOT NULL DEFAULT 1,
-  active INTEGER NOT NULL DEFAULT 1,
+  packaging BOOLEAN NOT NULL DEFAULT FALSE,
+  coming_soon BOOLEAN NOT NULL DEFAULT FALSE,
+  active BOOLEAN NOT NULL DEFAULT TRUE,
   sort_order INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
@@ -42,7 +43,7 @@ CREATE TABLE IF NOT EXISTS food_legal (
 );
 
 CREATE TABLE IF NOT EXISTS orders (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  id SERIAL PRIMARY KEY,
   stripe_session_id TEXT NOT NULL UNIQUE,
   stripe_payment_intent TEXT,
   status TEXT NOT NULL DEFAULT 'paid',
@@ -68,7 +69,7 @@ CREATE TABLE IF NOT EXISTS business_settings (
 
 CREATE TABLE IF NOT EXISTS store_settings (
   id INTEGER PRIMARY KEY,
-  shop_open INTEGER NOT NULL DEFAULT 1,
+  shop_open BOOLEAN NOT NULL DEFAULT TRUE,
   max_quantity INTEGER NOT NULL DEFAULT 10,
   updated_at TEXT NOT NULL
 );
@@ -87,7 +88,7 @@ CREATE TABLE IF NOT EXISTS visitor_sessions (
 );
 
 CREATE TABLE IF NOT EXISTS visitor_logs (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  id SERIAL PRIMARY KEY,
   session_id TEXT NOT NULL,
   ip TEXT,
   country TEXT,
@@ -108,12 +109,13 @@ function now() {
 }
 
 export async function runMigrationsAndSeed(database) {
+  // Execute each statement individually (PostgreSQL requires this)
   const statements = CREATE_SQL.split(";")
     .map((s) => s.trim())
     .filter(Boolean);
 
   for (const statement of statements) {
-    await database.run(sql.raw(statement));
+    await database.execute(sql.raw(statement));
   }
 
   const existingProducts = await database.select().from(products).limit(1);
@@ -121,7 +123,6 @@ export async function runMigrationsAndSeed(database) {
     const ts = now();
     for (const product of Object.values(PRODUCTS)) {
       await database.insert(products).values({
-        id: product.id,
         title: product.title,
         description: product.description,
         image: product.image,
