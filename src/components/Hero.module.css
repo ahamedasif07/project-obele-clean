@@ -1,0 +1,351 @@
+.hero {
+  min-height: 100dvh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: var(--color-text-light);
+  background-color: var(--color-primary-dark);
+}
+
+/* ── Background image ── */
+.heroBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heroBgImage {
+  object-fit: cover;
+  object-position: 38% center;
+}
+
+/* ── Multi-layer overlay ── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      105deg,
+      rgba(10, 5, 3, 0.92) 0%,
+      rgba(92, 0, 40, 0.45) 45%,
+      rgba(10, 5, 3, 0.02) 75%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(10, 5, 3, 0.55) 0%,
+      transparent 40%,
+      rgba(10, 5, 3, 0.7) 100%
+    );
+}
+
+/* ── Layout ── */
+.heroContainer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-height);
+  padding-bottom: clamp(11rem, 22vh, 16rem);
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+
+.content {
+  width: 100%;
+  max-width: 480px;
+}
+
+/* ── Copy block ── */
+.heroCopy {
+  width: 100%;
+  position: relative;
+  padding-left: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  animation: heroEntrance 1.1s var(--ease-out-expo) both;
+}
+
+@keyframes heroEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroEntranceCenter {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Decorative left accent bar */
+.heroCopy::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6%;
+  bottom: 6%;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 15%,
+    var(--color-accent) 50%,
+    rgba(255, 255, 255, 0.2) 85%,
+    transparent 100%
+  );
+}
+
+/* ── Tagline (below the logo mark) ── */
+.tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: -0.5rem 0 1.75rem 0;
+  opacity: 0;
+  animation: heroEntrance 1.1s var(--ease-out-expo) 0.15s both;
+}
+
+.tagline::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--color-accent);
+  border-radius: 2px;
+}
+
+/* ── Logo heading ── */
+.logoHeading {
+  margin: 0 0 1.35rem;
+  width: 100%;
+  line-height: 0;
+  margin-left: -4px;
+  opacity: 0;
+  animation: heroEntrance 1.1s var(--ease-out-expo) 0.05s both;
+}
+
+.logoText {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  object-position: left top;
+  filter: brightness(0) invert(1);
+}
+
+/* ── Description ── */
+.description {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  margin: 0 0 2.25rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+  width: 100%;
+  max-width: 360px;
+  opacity: 0;
+  animation: heroEntrance 1.1s var(--ease-out-expo) 0.25s both;
+}
+
+/* ── CTA button ── */
+.exploreBtn {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary-mid) 100%);
+  color: var(--color-text-light);
+  margin-bottom: 3rem;
+  padding: 0.9rem 2.25rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s var(--ease-out-expo);
+  box-shadow: var(--shadow-accent);
+  opacity: 0;
+  animation: heroEntrance 1.1s var(--ease-out-expo) 0.35s both;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.exploreBtn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(196, 99, 127, 0.45);
+}
+
+.exploreBtn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* ── Trust Badges ── */
+.trustBadges {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  gap: 1.5rem;
+  opacity: 0;
+  animation: heroEntranceCenter 1.1s var(--ease-out-expo) 0.5s both;
+}
+
+.trustBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.trustIcon {
+  color: var(--color-accent);
+  font-size: 0.8rem;
+}
+
+/* ── Scroll indicator ── */
+.scrollHint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.45);
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  animation: fadeInUp 1.4s var(--ease-out-expo) 0.8s both;
+}
+
+.scrollHint svg {
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(5px); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .heroBgImage {
+    object-position: 68% center;
+  }
+
+  .overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(10, 5, 3, 0.75) 0%,
+        rgba(92, 0, 40, 0.25) 40%,
+        rgba(10, 5, 3, 0.7) 100%
+      );
+  }
+
+  .heroContainer {
+    align-items: flex-end;
+    padding-bottom: 8rem;
+  }
+  
+  .btnIcon {
+    display: none;
+  }
+
+  .content {
+    max-width: 100%;
+  }
+
+  .logoText {
+    max-width: 260px;
+  }
+
+  .description {
+    max-width: 100%;
+    font-size: 0.75rem;
+  }
+
+  .heroCopy {
+    padding-left: 1.25rem;
+  }
+
+  .trustBadges {
+    left: 1.25rem;
+    transform: translateX(0);
+    flex-wrap: wrap;
+    gap: 1rem;
+    bottom: 3.5rem;
+    animation-name: heroEntrance;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroBgImage {
+    object-position: 72% center;
+  }
+
+  .logoText {
+    max-width: 220px;
+  }
+
+  .description {
+    font-size: 0.72rem;
+  }
+
+  .exploreBtn {
+    padding: 0.8rem 1.75rem;
+    font-size: 0.7rem;
+  }
+
+  .scrollHint {
+    display: none;
+  }
+
+  .trustBadges {
+    bottom: 0.8rem;
+    gap: 0.75rem;
+  }
+
+  .trustBadge {
+    font-size: 0.55rem;
+  }
+}

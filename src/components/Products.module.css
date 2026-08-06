@@ -1,0 +1,314 @@
+.productsSection {
+  background-color: var(--color-bg-white);
+  padding: 6rem 0; /* Increased padding */
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  font-weight: 800;
+  color: var(--color-primary-deep);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-variation-settings: "SOFT" 100;
+}
+
+/* ── Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.0rem;
+}
+
+.gridSingle {
+  display: flex;
+  justify-content: center;
+}
+
+.gridSingle > div {
+  max-width: 280px;
+  width: 100%;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--color-bg-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.35s var(--ease-out-expo);
+  border: 1px solid var(--color-border-light);
+  position: relative;
+}
+
+.comingSoonBadge {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 3;
+  background: var(--color-primary-deep);
+  color: var(--color-text-light);
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(196, 99, 127, 0.2);
+}
+
+/* ── Image ── */
+.imageContainer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  display: block;
+  padding: 0;
+  border: none;
+  text-align: left;
+}
+
+.imageContainerIs3D {
+  /* Square aspect ratio to take up minimum vertical space */
+  aspect-ratio: 1 / 1;
+  background: transparent;
+  overflow: visible; /* Let pouch shadow/edges bleed out slightly */
+}
+
+.imageButton {
+  background: transparent;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  transition: all 0.4s var(--ease-smooth);
+}
+
+.imageButton:hover .productImage {
+  transform: scale(1.06);
+}
+
+.imageButton:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.imageContainerPackaging {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  overflow: visible;
+}
+
+.productImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s var(--ease-smooth);
+}
+
+.productImagePackaging {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.6s var(--ease-smooth);
+}
+
+.productImageDimmed {
+  filter: saturate(0.6) brightness(0.9);
+}
+
+/* ── Stock overlay ── */
+.stockOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 5, 3, 0.05) 0%,
+    rgba(92, 0, 40, 0.18) 100%
+  );
+  pointer-events: none;
+}
+
+.stockBadge {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(4px);
+}
+
+/* ── Card content ── */
+.cardContent {
+  padding: 0.85rem 1.1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.55rem;
+}
+
+.productTitle {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-text-dark);
+  flex: 1;
+  letter-spacing: -0.01em;
+  font-variation-settings: "SOFT" 50;
+}
+
+.priceTag {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  background: rgba(196, 99, 127, 0.1);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.productDesc {
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  flex: 1;
+  white-space: pre-line;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+}
+
+.foodInfoLink {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-primary-mid);
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.foodInfoLink:hover {
+  color: var(--color-accent);
+}
+
+/* ── Action Row ── */
+.actionRow {
+  display: flex;
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.buyBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--color-primary);
+  color: var(--color-bg-cream);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.85rem;
+  border-radius: var(--radius-pill);
+  transition: all 0.3s var(--ease-out-expo);
+  box-shadow: var(--shadow-sm);
+}
+
+.buyBtn:hover {
+  background: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.buyBtn:active {
+  transform: translateY(0);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .grid {
+    gap: 1.15rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+  
+  .productsSection {
+    padding: 4rem 0;
+  }
+  
+  .header {
+    margin-bottom: 2rem;
+  }
+  
+  .gridSingle > div {
+    max-width: 340px; /* Let it breathe more on mobile */
+  }
+
+  .imageContainerIs3D {
+    aspect-ratio: 1 / 1; /* Give the pouch a bit more horizontal room on small screens */
+  }
+
+  .productTitle {
+    font-size: 1.15rem;
+  }
+
+  .cardContent {
+    padding: 1.2rem 1.4rem 1.5rem; /* Slightly larger touch targets/padding on mobile */
+  }
+  
+  .buyBtn {
+    padding: 1rem; /* Taller button for easier tapping */
+  }
+}

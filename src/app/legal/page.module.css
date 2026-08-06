@@ -1,0 +1,16 @@
+.main {
+  padding-top: var(--nav-height);
+  background-color: var(--color-bg-white);
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+}

@@ -1,0 +1,131 @@
+.storySection {
+  background-color: var(--color-bg-cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.storySectionHome {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* subtle warm grain texture */
+.storySection::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/brand-pattern-tile.webp");
+  background-size: 220px;
+  background-repeat: repeat;
+  opacity: 0.025;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.storyContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(2.5rem, 4vw, 3.5rem);
+  position: relative;
+  z-index: 1;
+}
+
+.imageWrapper {
+  width: 100%;
+  max-width: 480px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  flex-shrink: 0;
+}
+
+.storyImage {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ── Content ── */
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 800;
+  color: var(--color-primary-deep);
+  line-height: 1.12;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 100;
+}
+
+.description {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text-body);
+  line-height: 1.8;
+  margin-bottom: 1.15rem;
+  font-weight: 400;
+  max-width: 640px;
+}
+
+.description:last-of-type {
+  margin-bottom: 2.25rem;
+}
+
+.readMoreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--color-primary-deep);
+  color: white;
+  padding: 0.85rem 1.85rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transition: all 0.28s var(--ease-out-expo);
+  box-shadow: 0 6px 20px rgba(92, 0, 40, 0.22);
+}
+
+.readMoreBtn:hover {
+  background: var(--color-primary-mid);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(92, 0, 40, 0.3);
+}
+
+.readMoreBtn:active {
+  transform: translateY(0);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .storyContainer {
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .storyContainer {
+    gap: 2.5rem;
+  }
+
+  .description {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .readMoreBtn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.9rem 1.5rem;
+  }
+}

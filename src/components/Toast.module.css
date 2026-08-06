@@ -1,0 +1,113 @@
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem 0.9rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: rgba(12, 8, 5, 0.88);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  min-width: 300px;
+  max-width: 400px;
+  overflow: hidden;
+  animation: toastIn 0.4s var(--ease-out-expo) both;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.message {
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+
+.closeBtn {
+  color: rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.closeBtn:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.iconSuccess {
+  color: #34d399;
+  flex-shrink: 0;
+}
+
+.iconError {
+  color: #f87171;
+  flex-shrink: 0;
+}
+
+.iconInfo {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* Progress bar */
+.progressBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-primary-mid));
+  transform-origin: left;
+  animation: shrinkWidth linear forwards;
+  border-radius: 0 0 0 var(--radius-md);
+}
+
+@keyframes shrinkWidth {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+@media (max-width: 576px) {
+  .toast {
+    bottom: auto;
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+    min-width: 0;
+    max-width: none;
+    border-radius: var(--radius-md);
+  }
+}
