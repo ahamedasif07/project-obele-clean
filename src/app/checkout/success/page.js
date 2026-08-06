@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useCart } from "@/components/CartContext";
 import styles from "../page.module.css";
 
-export default function CheckoutSuccessPage() {
+function CheckoutSuccessPageContent() {
   const { clearCart } = useCart();
   const searchParams = useSearchParams();
 
@@ -66,3 +66,22 @@ export default function CheckoutSuccessPage() {
     </main>
   );
 }
+
+export default function CheckoutSuccessPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className={styles.page}>
+          <div className={styles.card}>
+            <p className={styles.label}>Processing…</p>
+            <h1>Confirming your order</h1>
+            <p className={styles.text}>Please wait a moment…</p>
+          </div>
+        </main>
+      }
+    >
+      <CheckoutSuccessPageContent />
+    </Suspense>
+  );
+}
+
